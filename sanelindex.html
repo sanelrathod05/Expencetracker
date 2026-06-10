@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giftify by Sanel - Personalized Gifts</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* --- 1. Global Styles & Variables --- */
+        :root {
+            --bg-color: #FFFBF5;       /* Cream */
+            --primary-color: #FADCD9;  /* Soft Pink */
+            --secondary-color: #B2839A; /* Dusty Rose/Muted Pink */
+            --accent-gold: #EAC696;     /* Soft Gold */
+            --text-dark: #4A4A4A;
+            --text-light: #FFFFFF;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        /* --- 2. Header & Navigation --- */
+        header {
+            background: var(--text-light);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        nav .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        nav .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            cursor: pointer;
+        }
+
+        /* --- 3. Home Section --- */
+        #home {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 90vh;
+            text-align: center;
+            background: linear-gradient(rgba(255, 251, 245, 0.85), rgba(255, 251, 245, 0.85)), 
+                        url('https://placehold.co/1500x700/FADCD9/B2839A?text=Giftify+Banner') no-repeat center center/cover;
+            padding: 0 20px;
+        }
+
+        #home .store-name {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        #home .tagline {
+            font-size: 1.5rem;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        /* --- 4. About Us Section --- */
+        #about {
+            background: var(--text-light);
+        }
+
+        #about p {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* --- 5. Products Section --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--text-light);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-info .description {
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-info .price {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+        }
+
+        /* --- 6. Order Form Section --- */
+        #order {
+            background-color: var(--primary-color);
+        }
+
+        #order-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--text-light);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group input[type="file"] {
+            padding: 0.5rem;
+            border-style: dashed;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: var(--secondary-color);
+            color: var(--text-light);
+            border: none;
+            border-radius: 8px; /* Rounded button */
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background: #a16a84; /* Darker shade */
+        }
+
+        #thank-you-message {
+            display: none; /* Hidden by default */
+            text-align: center;
+            padding: 1.5rem;
+            background: #E6F7E9;
+            color: #3C763D;
+            border: 1px solid #C9ECCB;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+        
+        #thank-you-message.show {
+            display: block; /* Shown with JS */
+        }
+
+
+        /* --- 7. Footer & Social Links --- */
+        footer {
+            background: var(--text-dark);
+            color: var(--text-light);
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .social-links {
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links a {
+            color: var(--text-light);
+            font-size: 2rem;
+            margin: 0 1rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* --- 8. Mobile-Friendly & Responsive --- */
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 2rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                position: relative;
+            }
+
+            nav .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--text-light);
+                box-shadow: var(--shadow);
+                padding: 1rem 0;
+            }
+            
+            nav .nav-links.active {
+                display: flex;
+            }
+
+            nav .nav-links li {
+                width: 100%;
+                text-align: center;
+            }
+
+            nav .nav-links a {
+                display: block;
+                padding: 0.8rem;
+            }
+
+            #home {
+                height: 70vh;
+            }
+
+            #home .store-name {
+                font-size: 2.5rem;
+            }
+
+            #home .tagline {
+                font-size: 1.2rem;
+            }
+
+            section {
+                padding: 2.5rem 0;
+            }
+
+            #order-form {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#home" class="logo">Giftify by Sanel</a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#order">Order Now</a></li>
+                </ul>
+                <div class="menu-toggle">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="home">
+            <h1 class="store-name">Giftify by Sanel</h1>
+            <p class="tagline">Turning Moments into Memories 🎁</p>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <h2>About Us</h2>
+                <p>
+                    Welcome to Giftify by Sanel! We believe that the best gifts come from the heart. 
+                    That's why we specialize in creating beautiful, personalized gifts made with love. 
+                    From birthdays and anniversaries to just-because moments, each item is customized for 
+                    your special occasion, turning your cherished memories into lasting treasures.
+                </p>
+            </div>
+        </section>
+
+        <section id="products">
+            <div class="container">
+                <h2>Our Products</h2>
+                <div class="product-grid">
+                    
+                    <div class="product-card">
+                        <img src="https://placehold.co/400x300/FADCD9/B2839A?text=Custom+Mug" alt="Custom Mug">
+                        <div class="product-info">
+                            <h3>Personalized Mugs</h3>
+                            <p class="description">Start your day with a smile! Customize with photos, names, or special messages.</p>
+                            <p class="price">Price: ₹399 - ₹599</p>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                        <img src="https://placehold.co/400x300/FADCD9/B2839A?text=Custom+T-Shirt" alt="Custom T-shirt">
+                        <div class="product-info">
+                            <h3>Custom T-Shirts</h3>
+                            <p class="description">Wear your heart on your sleeve. Custom designs, photos, and text for any group or event.</p>
+                            <p class="price">Price: ₹499 - ₹799</p>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                        <img src="https://placehold.co/400x300/FADCD9/B2839A?text=Keychain" alt="Custom Keychain">
+                        <div class="product-info">
+                            <h3>Personalized Keychains</h3>
+                            <p class="description">Carry your memories with you. Perfect for keys, bags, and more. Great small gift!</p>
+                            <p class="price">Price: ₹249 - ₹399</p>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                        <img src="https://placehold.co/400x300/FADCD9/B2839A?text=Photo+Frame" alt="Custom Photo Frame">
+                        <div class="product-info">
+                            <h3>Custom Photo Frames</h3>
+                            <p class="description">Frame your favorite moments in a unique, personalized style with custom text and dates.</p>
+                            <p class="price">Price: ₹599 - ₹1299</p>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://placehold.co/400x300/FADCD9/B2839A?text=Digital+Card" alt="Digital Card">
+                        <div class="product-info">
+                            <h3>Digital Cards & Invites</h3>
+                            <p class="description">Send a special, animated e-card or invitation for any occasion. Quick and eco-friendly!</p>
+                            <p class="price">Price: ₹199 - ₹499</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="order">
+            <div class="container">
+                <h2>Place Your Order</h2>
+                <form id="order-form">
+                    
+                    <div id="thank-you-message">
+                        <h4>Thank You, <span id="user-name"></span>!</h4>
+                        <p>Your order has been received. We will contact you on WhatsApp shortly to confirm the details.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="whatsapp">WhatsApp Number</label>
+                        <input type="tel" id="whatsapp" name="whatsapp" placeholder="e.g., 919876543210" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="product-type">Product Type</label>
+                        <select id="product-type" name="product-type" required>
+                            <option value="" disabled selected>Select a product...</option>
+                            <option value="mug">Personalized Mug</option>
+                            <option value="tshirt">Custom T-Shirt</option>
+                            <option value="keychain">Personalized Keychain</option>
+                            <option value="frame">Custom Photo Frame</option>
+                            <option value="digital">Digital Card</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="custom-text">Custom Text</label>
+                        <textarea id="custom-text" name="custom-text" placeholder="Enter names, dates, quotes, or any special message..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="photo-upload">Upload Photo (Optional)</label>
+                        <input type="file" id="photo-upload" name="photo-upload" accept="image/*">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Delivery Address</label>
+                        <textarea id="address" name="address" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="payment">Payment Option</label>
+                        <select id="payment" name="payment" required>
+                            <option value="upi">UPI (GPay/PhonePe/Paytm)</option>
+                            <option value="bank">Bank Transfer</option>
+                            <option value="cod">Cash on Delivery (Select Areas)</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">Place Order</button>
+                    
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://www.instagram.com/giftify_by_sanel" target="_blank" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://wa.me/910000000000" target="_blank" aria-label="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+            <p>&copy; 2025 Giftify by Sanel. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Mobile Menu Toggle ---
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // Toggle icon
+            const icon = menuToggle.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Close menu when a link is clicked
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if(navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    menuToggle.querySelector('i').classList.remove('fa-times');
+                    menuToggle.querySelector('i').classList.add('fa-bars');
+                }
+            });
+        });
+
+        // --- Mock Order Form Submission ---
+        const orderForm = document.getElementById('order-form');
+        const thankYouMessage = document.getElementById('thank-you-message');
+        const userNameSpan = document.getElementById('user-name');
+        const nameInput = document.getElementById('name');
+
+        orderForm.addEventListener('submit', function(event) {
+            // 1. Prevent the form from actually submitting (which reloads the page)
+            event.preventDefault();
+            
+            // 2. Get the user's name to personalize the message
+            userNameSpan.textContent = nameInput.value || "there";
+
+            // 3. Show the "Thank You" message
+            thankYouMessage.classList.add('show');
+            
+            // 4. Reset the form fields
+            orderForm.reset();
+            
+            // 5. Scroll to the thank you message
+            thankYouMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // 6. (Optional) Hide the message after a few seconds
+            setTimeout(() => {
+                thankYouMessage.classList.remove('show');
+            }, 6000); // 6 seconds
+        });
+    </script>
+
+</body>
+</html>
